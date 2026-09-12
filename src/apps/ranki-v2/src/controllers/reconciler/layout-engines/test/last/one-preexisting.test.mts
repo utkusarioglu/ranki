@@ -1,5 +1,5 @@
 import { expect, test, vi } from "vitest";
-import { LayoutEngines } from "../../layout-engine.mjs";
+import { LayoutEngines } from "../../layout-engines.mjs";
 import type { ReconcilableSubtree } from "_controllers/reconciler/utils/shapes.types.mjs";
 import type { LitElement } from "lit";
 import { ReconciliationShapes } from "_controllers/reconciler/reconciler.mjs";

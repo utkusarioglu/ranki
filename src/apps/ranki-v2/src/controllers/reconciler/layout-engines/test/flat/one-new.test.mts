@@ -1,13 +1,15 @@
 import { expect, test, vi } from "vitest";
-import { LayoutEngines } from "../../layout-engine.mjs";
+import { LayoutEngines } from "../../layout-engines.mjs";
 import type { ReconcilableSubtree } from "_controllers/reconciler/utils/shapes.types.mjs";
-import type { LitElement } from "lit";
 import { ReconciliationShapes } from "_controllers/reconciler/reconciler.mjs";
 import type { ReconciliationActions } from "_controllers/reconciler/events/reconciliation-events.types.mjs";
+import { IdCounter } from "_controllers/reconciler/utils/id-counter.mjs";
 
 const DEFAULT_DATE = 1234;
+const DEFAULT_ID = 1;
 
 vi.spyOn(Date, "now").mockReturnValue(DEFAULT_DATE);
+vi.spyOn(IdCounter, "getNewId").mockReturnValue(DEFAULT_ID);
 
 const ACTIONS: ReconciliationActions[] = ["add", "remove", "remove", "retain"];
 
@@ -18,15 +20,30 @@ ACTIONS.forEach((action) => {
    * it uses `hasChanged` method that returns a static `action` to ensure that
    * the behavior doesn't change in this empty case.
    */
-  test(`Empty with action "${action}"`, () => {
+  test(`One new element with action "${action}"`, () => {
+    const props1 = {};
     const response = LayoutEngines.flat(
       ReconciliationShapes.emptyState(),
-      [],
+      [props1],
       () => action,
     );
-    const expected: ReconcilableSubtree<LitElement> = {
-      ...ReconciliationShapes.emptyState(),
+    const expected: ReconcilableSubtree<typeof props1> = {
+      diff: {
+        ...ReconciliationShapes.noChanges(0),
+        add: [0],
+        stagger: {
+          first: 0,
+          indices: [0],
+        },
+      },
       epoch: DEFAULT_DATE,
+      list: [
+        {
+          id: DEFAULT_ID,
+          leave: false,
+          props: props1,
+        },
+      ],
     };
     expect(response).toEqual(expected);
   });

@@ -10,13 +10,13 @@ import type {
   ReconcilerTypes,
 } from "./reconciler-controller.types.mjs";
 
-import { LayoutEngines } from "../engine/layout-engine.mjs";
 import { ReconciliationEvents } from "../events/reconciliation-events.mjs";
 import { type ReconcileSingle } from "../events/reconciliation-events.types.mjs";
 import {
   type ReconcilableSubtree,
   type ReconciliationContainer,
 } from "../utils/shapes.types.mjs";
+import { LayoutEngines } from "../layout-engines/layout-engines.mjs";
 
 export class ReconciliationController<
   Instance extends LitElement,
