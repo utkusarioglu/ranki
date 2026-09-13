@@ -58,7 +58,17 @@ export class R2BadgeList extends R2C {
         s.chips[index]!.leave();
       }
     },
-    reconcile: (c, p) => (c.text === p.text ? "retain" : "update"),
+    transducer: (c, p) => (c.text === p.text ? "retain" : "update"),
+    // transducer: (c, p) =>
+    //   c.text === p.text
+    //     ? [
+    //         { source: "prev", action: "keep" },
+    //         { source: "curr", action: "skip" },
+    //       ]
+    //     : [
+    //         { source: "curr", action: "update" },
+    //         { source: "prev", action: "skip" },
+    //       ],
     source: (s) => s.store.curr || [],
     type: "flat",
   })
@@ -77,6 +87,7 @@ export class R2BadgeList extends R2C {
           "--z-index": -2,
         })}"
       ></r2-hud-bg>
+
       ${repeat(
         Array.from({ length: base.length }, (_, i) => i),
         (i) => i,

@@ -1,7 +1,7 @@
 import { assertNever, assertTrue } from "_error/assertions.mjs";
 
 import type {
-  HasChangedCallback2 as TransducerCallback2,
+  TransducerCallback,
   ReconciliationActionRec,
 } from "../../events/reconciliation-events.types.mjs";
 import type {
@@ -16,7 +16,7 @@ import { RankiAppError } from "_error/ranki-app-error.mjs";
 export function flat2<G>(
   prev: ReconcilableSubtree<G>,
   curr: G[],
-  transducer: TransducerCallback2<G>,
+  transducer: TransducerCallback<G>,
 ): ReconcilableSubtree<G> {
   const curLen = curr.length;
   const prevLen = prev.list.length;
@@ -38,35 +38,35 @@ export function flat2<G>(
         cause: null,
       });
     }
-    const isCurr = curr[ci] !== undefined;
-    const isPrev = prev.list[pi] !== undefined;
+    const hasCurr = curr[ci] !== undefined;
+    const hasPrev = prev.list[pi] !== undefined;
 
     const actions: ReconciliationActionRec[] = [];
-    if (isCurr && isPrev) {
+    if (hasCurr && hasPrev) {
       actions.push(...transducer(curr[ci], prev.list[pi].props));
-    } else if (isCurr && !isPrev) {
+    } else if (hasCurr && !hasPrev) {
       actions.push({
-        type: "curr",
+        source: "curr",
         action: "add",
       });
-    } else if (!isCurr && isPrev) {
+    } else if (!hasCurr && hasPrev) {
       actions.push({
-        type: "prev",
+        source: "prev",
         action: "keep",
       });
     } else {
       break;
     }
 
-    assertTrue(actions.filter((v) => v.type === "curr").length < 2, {
+    assertTrue(actions.filter((v) => v.source === "curr").length < 2, {
       why: "cannot have more than 1 curr action",
     });
-    assertTrue(actions.filter((v) => v.type === "prev").length < 2, {
+    assertTrue(actions.filter((v) => v.source === "prev").length < 2, {
       why: "cannot have more than 1 prev action",
     });
 
-    actions.forEach(({ type, action }) => {
-      switch (type) {
+    actions.forEach(({ source, action }) => {
+      switch (source) {
         case "curr":
           switch (action) {
             case "add":
@@ -80,6 +80,8 @@ export function flat2<G>(
             case "update":
               update.push(list.length - 1);
               list.push({ ...prev.list[pi], props: curr[ci] });
+              break;
+            case "skip":
               break;
             default:
               assertNever({
@@ -101,66 +103,12 @@ export function flat2<G>(
           break;
         default:
           assertNever({
-            why: "Unrecognized type",
+            why: "Unrecognized source",
             details: { action: action, actions },
           });
       }
     });
   }
-  // for (let i = 0; i < end; i++) {
-  //   const isCurr = curr[i] !== undefined;
-  //   const isPrev = prev.list[i] !== undefined;
-  //   let actions: ReconciliationAction[];
-  //   if (isCurr && isPrev) {
-  //     actions = hasChanged(curr[i], prev.list[i].props);
-  //   } else if (isCurr && !isPrev) {
-  //     action = "add";
-  //   } else if (!isCurr && isPrev) {
-  //     action = "remove";
-  //   } else {
-  //     assertNever({
-  //       details: {
-  //         curr,
-  //         isCurr,
-  //         isPrev,
-  //         prev,
-  //       },
-  //       why: "Impossible reconciliation state",
-  //     });
-  //   }
-
-  //   switch (actions) {
-  //     case "add":
-  //       add.push(i);
-  //       list.push({
-  //         id: IdCounter.getNewId(),
-  //         leave: false,
-  //         props: curr[i],
-  //       });
-  //       break;
-  //     case "remove":
-  //       remove.push(i);
-  //       list.push({ ...prev.list[i], leave: true });
-  //       break;
-  //     case "retain":
-  //       retain.push(i);
-  //       list.push(prev.list[i]);
-  //       break;
-  //     case "update":
-  //       update.push(i);
-  //       list.push({
-  //         id: IdCounter.getNewId(),
-  //         leave: false,
-  //         props: curr[i],
-  //       });
-  //       break;
-  //     default:
-  //       assertNever({
-  //         details: { action: actions },
-  //         why: "unrecognized change option",
-  //       });
-  //   }
-  // }
 
   // #1
   let mutateIndices = [remove[0], add[0]].filter((v) => v !== undefined);

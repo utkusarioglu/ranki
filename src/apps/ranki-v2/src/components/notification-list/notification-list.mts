@@ -58,7 +58,11 @@ export class R2NotificationList extends R2C {
         s.chips[index]!.leave();
       }
     },
-    reconcile: (c, p) => (c.icon === p.icon ? "retain" : "update"),
+    // transducer: (c, p) => (c.icon === p.icon ? "retain" : "update"),
+    transducer: (c, p) =>
+      c.icon === p.icon
+        ? [{ source: "prev", action: "keep" }]
+        : [{ source: "curr", action: "update" }],
     source: (s) => s.store.curr || [],
     type: "flat",
   })

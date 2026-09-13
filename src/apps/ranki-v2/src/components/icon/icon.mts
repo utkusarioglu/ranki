@@ -59,7 +59,11 @@ export class R2Icon extends R2C {
         s.spans[index]!.leave();
       }
     },
-    reconcile: (c, p) => (c.icon === p.icon ? "retain" : "add"),
+    transducer: (c, p) => (c.icon === p.icon ? "retain" : "add"),
+    // transducer: (c, p) =>
+    //   c.icon === p.icon
+    //     ? [{ source: "prev", action: "keep" }]
+    //     : [{ source: "curr", action: "add" }],
     source: (s) => [s.props],
     type: "last",
   })

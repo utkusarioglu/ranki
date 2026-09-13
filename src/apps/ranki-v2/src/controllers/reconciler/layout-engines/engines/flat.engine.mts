@@ -3,6 +3,7 @@ import { assertNever } from "_error/assertions.mjs";
 import type {
   ReconcileSingle,
   ReconciliationAction,
+  // TransducerCallback,
 } from "../../events/reconciliation-events.types.mjs";
 import type {
   ReconcilableSubtree,

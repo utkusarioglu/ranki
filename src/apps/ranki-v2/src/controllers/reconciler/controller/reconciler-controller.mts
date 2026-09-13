@@ -11,12 +11,13 @@ import type {
 } from "./reconciler-controller.types.mjs";
 
 import { ReconciliationEvents } from "../events/reconciliation-events.mjs";
-import { type ReconcileSingle } from "../events/reconciliation-events.types.mjs";
+import { type TransducerCallback } from "../events/reconciliation-events.types.mjs";
 import {
   type ReconcilableSubtree,
   type ReconciliationContainer,
 } from "../utils/shapes.types.mjs";
 import { LayoutEngines } from "../layout-engines/layout-engines.mjs";
+import { waitLayout } from "../utils/wait.mjs";
 
 export class ReconciliationController<
   Instance extends LitElement,
@@ -29,8 +30,9 @@ export class ReconciliationController<
   private getSource!: GetSourceCallback<Instance, S>;
 
   private host: Instance;
-  private itemReconcile!: ReconcileSingle<S>;
-  private leaving: number[] = [];
+  private transducer!: TransducerCallback<S>;
+  private readonly leaving = new Set<number>();
+  // private leaving: number[] = [];
   private on: ReconcilerEventsCb<Instance> | undefined;
 
   private reconcilerName!: ReconcilerTypes;
@@ -40,7 +42,7 @@ export class ReconciliationController<
     host.addController(this);
     this.host = host;
     this.reconcilerName = params.type;
-    this.itemReconcile = params.reconcile;
+    this.transducer = params.transducer;
     this.getSource = params.source;
     this.on = params.on;
     this.events = new ReconciliationEvents(this.host);
@@ -52,11 +54,11 @@ export class ReconciliationController<
 
   child(id: number) {
     return this.events.onEmit(({ detail }) => {
+      console.log("emit", id, this.host.tagName, detail);
       // eslint-disable-next-line sonarjs/no-small-switch
       switch (detail.type) {
         case "leave":
-          this.prev = this.curr;
-          this.leave(this.prev, id);
+          this.leave(this.curr, id);
           break;
         default:
           assertNever({
@@ -76,7 +78,7 @@ export class ReconciliationController<
     this.curr = LayoutEngines[this.reconcilerName](
       this.curr,
       this.getSource(this.host),
-      this.itemReconcile,
+      this.transducer,
     );
     this.epoch = Date.now();
 
@@ -96,25 +98,26 @@ export class ReconciliationController<
     subtree: ReconcilableSubtree<S>,
     id: number,
   ): Promise<void> {
-    this.leaving.push(id);
+    this.leaving.add(id);
     if (this.willLeave) return;
 
     this.willLeave = true;
-    await this.waitLayout();
-    if (!this.leaving.length) return;
+    await waitLayout();
+    this.willLeave = false;
+    this.prev = this.curr;
+    if (!this.leaving.size) return;
 
-    const remove = [...this.leaving];
-    this.leaving = [];
+    const remove = Array.from(this.leaving);
     const list: ReconciliationContainer<S>[] = [];
     const retain: number[] = [];
     subtree.list.forEach((e) => {
-      if (!remove.includes(e.id)) {
+      if (!this.leaving.has(e.id)) {
         list.push(e);
       } else {
         retain.push(e.id);
       }
     });
-    this.willLeave = false;
+    this.leaving.clear();
 
     this.setCurr({
       diff: {
@@ -133,13 +136,8 @@ export class ReconciliationController<
   }
 
   private setCurr(value: ReconcilableSubtree<S>) {
-    console.log("set curr", value);
+    console.log("set curr", this.host.tagName, value);
     this.curr = value;
     this.host.requestUpdate();
-  }
-
-  private async waitLayout() {
-    await new Promise<void>((r) => requestAnimationFrame(() => r()));
-    await new Promise<void>((r) => requestAnimationFrame(() => r()));
   }
 }

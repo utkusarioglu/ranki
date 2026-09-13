@@ -6,26 +6,29 @@ export interface R2ReconcilerEmit {
   type: "leave";
 }
 
-export type ReconcileSingle<G> = (curr: G, prev: G) => ReconciliationAction;
+// export type ReconcileSingle<G> = (curr: G, prev: G) => ReconciliationAction;
 
-export type HasChangedCallback2<G> = (
-  curr: G,
-  prev: G,
-) => ReconciliationActionRec[];
+export type TransducerCallback<G> = (curr: G, prev: G) => ReconciliationAction;
+
+// export type TransducerCallback<G> = (
+//   curr: G,
+//   prev: G,
+// ) => ReconciliationActionRec[];
 
 export type ReconciliationActionRec =
   | ReconciliationActionPrev
   | ReconciliationActionCurr;
 
 interface ReconciliationActionPrev {
-  type: "prev";
-  // advance: boolean;
-  action: "keep" | "remove";
+  source: "prev";
+  advance?: boolean;
+  action: "keep" | "remove" | "skip";
 }
 
 interface ReconciliationActionCurr {
-  type: "curr";
-  action: "add" | "update";
+  source: "curr";
+  advance?: boolean;
+  action: "add" | "update" | "skip";
 }
 //   {
 //   type: "curr"
