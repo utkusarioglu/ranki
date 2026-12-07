@@ -1,21 +1,15 @@
-import { useState, type FC } from "react";
+import { useEffect, useState, type FC } from "react";
 import type { HudAddressProps } from "./Hud.types.mts";
 import { HudAddressSegment } from "./HudAddressSegment";
-import {
-  AnimatePresence,
-  motion,
-  stagger,
-  type TargetAndTransition,
-  type Variants,
-} from "motion/react-sync";
+import { AnimatePresence, motion } from "motion/react-sync";
+import { HudBg } from "./HudBg";
 
 interface HudAddressPropsA {
   state: HudAddressProps;
+  reportWidth: (w: number) => void;
 }
 
-const variants: Variants = {};
-
-export const HudAddress: FC<HudAddressPropsA> = ({ state }) => {
+export const HudAddress: FC<HudAddressPropsA> = ({ state, reportWidth }) => {
   const [widths, setWidths] = useState<Record<string, number>>({});
 
   const leftPad = 10;
@@ -29,38 +23,19 @@ export const HudAddress: FC<HudAddressPropsA> = ({ state }) => {
     [leftPad],
   );
 
+  useEffect(() => {
+    reportWidth(width);
+    return () => reportWidth(0);
+  }, [width]);
+
   return (
-    <motion.div
-      style={{
-        display: "inline-block",
-      }}
-      variants={{
-        visible: {
-          width,
-          transition: {
-            type: "tween",
-            ease: "linear",
-            // when: "beforeChildren",
-            // delayChildren: stagger(0.2),
-          },
-        },
-        hidden: {
-          width: 0,
-          transition: {
-            type: "tween",
-            ease: "linear",
-            // delayChildren: stagger(0.2),
-            // when: "afterChildren",
-          },
-        },
-      }}
-      exit={variants.hidden as TargetAndTransition}
-    >
+    <>
+      <HudBg width={width} background="gray" height={35} />
       <AnimatePresence>
         {state.segments.map((s, i) => (
           <motion.div
             key={i}
-            style={{ position: "absolute", zIndex: 100 - i }}
+            style={{ position: "absolute", zIndex: 100 - i, top: 5 }}
             variants={{
               hidden: {
                 x: xs[i - 1] || 0,
@@ -89,6 +64,6 @@ export const HudAddress: FC<HudAddressPropsA> = ({ state }) => {
           </motion.div>
         ))}
       </AnimatePresence>
-    </motion.div>
+    </>
   );
 };

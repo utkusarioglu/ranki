@@ -9,6 +9,11 @@
   bottom: 0;
   background-color: black;
   color: white;
+  /* font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif; */
 }
 
 *,
@@ -17,7 +22,7 @@
   box-sizing: border-box;
 }
 
-:host .has-scroll::-webkit-scrollbar {
+/* :host .has-scroll::-webkit-scrollbar {
   appearance: none;
   height: 3px;
 }
@@ -28,4 +33,29 @@
 
 :host .has-scroll::-webkit-scrollbar-thumb {
   color: #ff00ff;
+} */
+
+:host .has-scroll-x {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  &:hover {
+    scrollbar-color: red transparent;
+  }
+}
+
+/* :host .has-scroll-y::-webkit-scrollbar {
+  appearance: none;
+  width: 3px;
+}
+
+:host .has-scroll-y::-webkit-scrollbar-track {
+  color: #ccc;
+}
+
+:host .has-scroll-y::-webkit-scrollbar-thumb {
+  color: #ff00ff;
+} */
+:host .has-scroll-y {
+  scrollbar-width: thin;
+  scrollbar-color: #555 transparent;
 }

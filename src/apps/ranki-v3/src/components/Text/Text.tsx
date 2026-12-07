@@ -75,7 +75,7 @@ export const Text: FC<TextProps> = ({ state, reportWidth }) => {
         width,
         transition: {
           type: "tween",
-          ease: "linear",
+          ease: "easeInOut",
         },
       }}
     >

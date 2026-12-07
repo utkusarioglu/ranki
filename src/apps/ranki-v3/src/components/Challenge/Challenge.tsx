@@ -1,0 +1,28 @@
+import type { RankiChallengeState } from "_config/config.types.mjs";
+import type { FC } from "react";
+
+interface ChallengeProps {
+  state: RankiChallengeState;
+}
+
+export const Challenge: FC<ChallengeProps> = ({ state }) => {
+  return (
+    <div
+      className="has-scroll-y"
+      style={{
+        position: "absolute",
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        display: "grid",
+        // justifyContent: "center",
+        alignItems: "center",
+        overflowY: "scroll",
+        overflowX: "hidden",
+      }}
+    >
+      <pre>{JSON.stringify(state, null, 2)}</pre>
+    </div>
+  );
+};

@@ -1,7 +1,7 @@
-import type { FC } from "react";
+import { useState, type FC } from "react";
 import type { RankiHudState } from "./Hud.types.mts";
-import { HudAddress } from "./HudAddress";
-import { motion, stagger, type Variants } from "motion/react";
+import { motion, type Variants } from "motion/react";
+import { HudContent } from "./HudContent";
 
 interface HudProps {
   state: RankiHudState;
@@ -12,9 +12,9 @@ const variants: Variants = {
     y: "-100%",
     transition: {
       type: "tween",
-      ease: "linear",
+      ease: "easeInOut",
       when: "beforeChildren",
-      delayChildren: stagger(1),
+      // delayChildren: stagger(1),
     },
     // scale: 2,
   },
@@ -22,42 +22,39 @@ const variants: Variants = {
     y: 0,
     transition: {
       type: "tween",
-      ease: "linear",
+      ease: "easeInOut",
       when: "beforeChildren",
-      delayChildren: stagger(1),
+      // delayChildren: stagger(1),
     },
     // scale: 1,
   },
 };
 
 export const Hud: FC<HudProps> = ({ state }) => {
+  const [width, setWidth] = useState(0);
+
   return (
-    <motion.div initial="hidden" animate="visible" variants={variants}>
-      <div
-        className="has-scroll"
-        style={{
-          background: "#151515",
-          // paddingInline: 10,
-          paddingTop: 10,
-          overflowY: "hidden",
-          overflowX: "scroll",
-          display: "flex",
-          justifyContent: "center",
-        }}
-      >
-        <div>
-          <HudAddress state={state.subtree.address} />
-          {/* <HudAddress state={state.subtree.address} /> */}
-          {/* <div
-            style={{
-              width: 1000,
-              background: "gray",
-              height: 2,
-            }}
-          /> */}
-        </div>
-      </div>
-      {/* <HudAddress state={state.subtree.address} /> */}
+    <motion.div
+      className="has-scroll-x"
+      initial="hidden"
+      animate="visible"
+      variants={variants}
+      style={{
+        position: "absolute",
+        left: 0,
+        right: 0,
+        top: 10,
+        height: 65,
+        overflowY: "hidden",
+        overflowX: "auto",
+        scrollbarGutter: "stable",
+        display: "flex",
+        justifyContent: "center",
+      }}
+    >
+      <motion.div animate={{ width }}>
+        <HudContent state={state} reportWidth={(w) => setWidth(w)} />
+      </motion.div>
     </motion.div>
   );
 };

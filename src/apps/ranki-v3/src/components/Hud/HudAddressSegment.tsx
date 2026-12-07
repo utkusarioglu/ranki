@@ -2,14 +2,11 @@ import { useEffect, useState, type FC } from "react";
 import type { HudAddressSegment as T } from "./Hud.types.mts";
 import { motion } from "motion/react-sync";
 import { Text } from "../Text/Text";
+import { HudBg } from "./HudBg";
 
 interface HudAddressSegmentProps {
   state: T;
   reportWidth: (w: number) => void;
-  // pos: {
-  //   x: number;
-  //   y: number;
-  // };
 }
 
 export const HudAddressSegment: FC<HudAddressSegmentProps> = ({
@@ -36,42 +33,11 @@ export const HudAddressSegment: FC<HudAddressSegmentProps> = ({
   }, [width]);
 
   return (
-    <div
-      style={{
-        position: "relative",
-      }}
-    >
-      <motion.div
-        style={{
-          backgroundColor: state.type === "divider" ? "transparent" : "purple",
-          height: 25,
-          borderRadius: 5,
-        }}
-        // initial={{ width: 0 }}
-        variants={{
-          visible: {
-            width,
-            transition: {
-              // duration: 1,
-              type: "tween",
-              ease: "linear",
-            },
-          },
-          hidden: {
-            width: 0,
-            transition: {
-              type: "tween",
-              ease: "linear",
-            },
-          },
-        }}
-        exit={{
-          width: 0,
-          transition: {
-            type: "tween",
-            ease: "linear",
-          },
-        }}
+    <>
+      <HudBg
+        width={width}
+        background={state.type === "divider" ? "transparent" : "purple"}
+        height={25}
       />
       <motion.div
         layout
@@ -80,7 +46,7 @@ export const HudAddressSegment: FC<HudAddressSegmentProps> = ({
           transition: {
             //   duration: 0.4,
             type: "tween",
-            ease: "linear",
+            ease: "easeInOut",
           },
         }}
         style={{
@@ -95,7 +61,7 @@ export const HudAddressSegment: FC<HudAddressSegmentProps> = ({
             opacity: 0,
             transition: {
               type: "tween",
-              ease: "linear",
+              ease: "easeInOut",
             },
           },
           visible: {
@@ -142,6 +108,6 @@ export const HudAddressSegment: FC<HudAddressSegmentProps> = ({
           </motion.div>
         ))}
       </motion.div>
-    </div>
+    </>
   );
 };
