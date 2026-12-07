@@ -1,23 +1,22 @@
 import { type FC } from "react";
 import type { RankiHudState } from "./Hud.types.mts";
-import { HudAddress } from "./HudAddress";
-import { motion } from "motion/react";
+import { HudAddress } from "./address/HudAddress";
+import { motion, stagger } from "motion/react";
 import { HudBg } from "./HudBg";
-import {
-  useParentHook,
-  type UseParentHookRequiredProps,
-} from "./parent-hook.mts";
+import { useMidX, type UseXRequiredProps } from "_hooks/x/mid.mts";
 
-interface HudContentProps extends UseParentHookRequiredProps {
+interface HudContentProps extends UseXRequiredProps {
   state: RankiHudState;
 }
 
 export const HudContent: FC<HudContentProps> = ({ state, reportWidth }) => {
-  const { width, makeReportWidth, xs } = useParentHook({
+  const { width, makeReportWidth, getX } = useMidX({
     reportWidth,
-    pads: {
-      left: 10,
-      right: 10,
+    padding: {
+      x: {
+        start: 10,
+        end: 10,
+      },
     },
   });
 
@@ -47,7 +46,7 @@ export const HudContent: FC<HudContentProps> = ({ state, reportWidth }) => {
           style={{ position: "absolute", zIndex: 100 - i, top: 5 }}
           variants={{
             hidden: {
-              x: xs[i - 1] || 0,
+              x: getX(i - 1),
               // y: 10,
               transition: {
                 //   duration: 0.4,
@@ -56,12 +55,13 @@ export const HudContent: FC<HudContentProps> = ({ state, reportWidth }) => {
               },
             },
             visible: {
-              x: xs[i],
+              x: getX(i),
               // y: 10,
               transition: {
                 //   duration: 0.4,
                 type: "tween",
                 ease: "easeInOut",
+                // delayChildren: stagger(0.1),
               },
             },
           }}

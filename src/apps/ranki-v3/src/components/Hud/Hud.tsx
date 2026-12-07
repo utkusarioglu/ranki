@@ -1,7 +1,8 @@
-import { useState, type FC } from "react";
+import { type FC } from "react";
 import type { RankiHudState } from "./Hud.types.mts";
 import { motion, type Variants } from "motion/react";
 import { HudContent } from "./HudContent";
+import { useRootX } from "_hooks/x/root.mjs";
 
 interface HudProps {
   state: RankiHudState;
@@ -14,9 +15,7 @@ const variants: Variants = {
       type: "tween",
       ease: "easeInOut",
       when: "beforeChildren",
-      // delayChildren: stagger(1),
     },
-    // scale: 2,
   },
   visible: {
     y: 0,
@@ -24,14 +23,12 @@ const variants: Variants = {
       type: "tween",
       ease: "easeInOut",
       when: "beforeChildren",
-      // delayChildren: stagger(1),
     },
-    // scale: 1,
   },
 };
 
 export const Hud: FC<HudProps> = ({ state }) => {
-  const [width, setWidth] = useState(0);
+  const { width, makeReportWidth } = useRootX();
 
   return (
     <motion.div
@@ -62,7 +59,7 @@ export const Hud: FC<HudProps> = ({ state }) => {
           },
         }}
       >
-        <HudContent state={state} reportWidth={(w) => setWidth(w)} />
+        <HudContent state={state} reportWidth={makeReportWidth} />
       </motion.div>
     </motion.div>
   );

@@ -1,14 +1,11 @@
 import { type FC } from "react";
-import type { HudAddressSegment as T } from "./Hud.types.mts";
+import type { HudAddressSegment as T } from "../Hud.types.mts";
 import { motion } from "motion/react-sync";
-import { Text } from "../Text/Text";
-import { HudBg } from "./HudBg";
-import {
-  useParentHook,
-  type UseParentHookRequiredProps,
-} from "./parent-hook.mts";
+import { Text } from "../../Text/Text";
+import { HudBg } from "../HudBg";
+import { useMidX, type UseXRequiredProps } from "_hooks/x/mid.mts";
 
-interface HudAddressSegmentProps extends UseParentHookRequiredProps {
+interface HudAddressSegmentProps extends UseXRequiredProps {
   state: T;
 }
 
@@ -16,11 +13,13 @@ export const HudAddressSegment: FC<HudAddressSegmentProps> = ({
   state,
   reportWidth,
 }) => {
-  const { width, makeReportWidth, xs } = useParentHook({
+  const { width, makeReportWidth, getX } = useMidX({
     reportWidth,
-    pads: {
-      left: state.type === "segment" ? 10 : 2,
-      right: state.type === "segment" ? 10 : 2,
+    padding: {
+      x: {
+        start: state.type === "segment" ? 10 : 2,
+        end: state.type === "segment" ? 10 : 2,
+      },
     },
   });
 
@@ -36,7 +35,6 @@ export const HudAddressSegment: FC<HudAddressSegmentProps> = ({
         exit={{
           width: 0,
           transition: {
-            //   duration: 0.4,
             type: "tween",
             ease: "easeInOut",
           },
@@ -48,7 +46,6 @@ export const HudAddressSegment: FC<HudAddressSegmentProps> = ({
         }}
         variants={{
           hidden: {
-            x: 0,
             width: 0,
             opacity: 0,
             transition: {
@@ -57,11 +54,9 @@ export const HudAddressSegment: FC<HudAddressSegmentProps> = ({
             },
           },
           visible: {
-            // x: leftPad,
             width,
             opacity: 1,
             transition: {
-              //   duration: 0.4,
               type: "tween",
               ease: "easeInOut",
             },
@@ -71,22 +66,21 @@ export const HudAddressSegment: FC<HudAddressSegmentProps> = ({
         {state.shown.map((text, i) => (
           <motion.div
             key={i}
-            style={{ position: "absolute", zIndex: 100 - i }}
+            style={{
+              position: "absolute",
+              zIndex: 100 - i,
+            }}
             variants={{
               initial: {
-                x: xs[i - 1] || 0,
-                y: 0,
+                x: getX(i - 1),
                 transition: {
-                  //   duration: 0.4,
                   type: "tween",
                   ease: "easeInOut",
                 },
               },
               visible: {
-                x: xs[i],
-                y: 0,
+                x: getX(i),
                 transition: {
-                  //   duration: 0.4,
                   type: "tween",
                   ease: "easeInOut",
                 },

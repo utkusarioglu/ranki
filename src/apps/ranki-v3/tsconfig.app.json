@@ -23,6 +23,7 @@
     "noFallthroughCasesInSwitch": true,
     "paths": {
       "_error/*": ["./src/error/*"],
+      "_hooks/*": ["./src/hooks/*"],
       "_config/*": ["./src/config/*"],
       "_/*": ["./src/*"],
       "@dqm/package-utils": ["../../packages/dqm-utils"],

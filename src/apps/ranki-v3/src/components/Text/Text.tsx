@@ -1,16 +1,9 @@
 import { AnimatePresence, motion } from "motion/react-sync";
 import { useEffect, useState, type FC } from "react";
-import {
-  type UseLeafLayoutSizeParams,
-  useLeafLayoutSize,
-} from "./layout-size.hook";
+import { type UseLeafLayoutSizeParams, useLeafX } from "../../hooks/x/leaf.mts";
+import type { UseXRequiredProps } from "_hooks/x/mid.mjs";
 
-interface TextProps {
-  reportWidth: (w: number) => void;
-  // pos: {
-  //   x: number;
-  //   y: number;
-  // };
+interface TextProps extends UseXRequiredProps {
   state: {
     text: string;
   };
@@ -28,7 +21,7 @@ interface TextSpanProps extends UseLeafLayoutSizeParams {
 }
 
 const TextSpan: FC<TextSpanProps> = ({ state, report, reportRect }) => {
-  const { ref } = useLeafLayoutSize({ report, reportRect });
+  const { ref } = useLeafX({ report, reportRect });
   return (
     <motion.span
       ref={ref}

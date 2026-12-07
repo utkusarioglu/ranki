@@ -1,20 +1,22 @@
 import { useEffect, useState } from "react";
 
-export interface UseParentHookRequiredProps {
+export interface UseXRequiredProps {
   reportWidth: (w: number) => void;
 }
 
-export interface UseParentHookParams extends UseParentHookRequiredProps {
-  pads?: {
-    left: number;
-    right: number;
+export interface UseMidXHookParams extends UseXRequiredProps {
+  padding?: {
+    x?: {
+      start: number;
+      end: number;
+    };
   };
 }
 
-export function useParentHook({ reportWidth, pads }: UseParentHookParams) {
+export function useMidX({ reportWidth, padding }: UseMidXHookParams) {
   const [widths, setWidths] = useState<Record<string, number>>({});
-  const leftPad = pads?.left ?? 0;
-  const rightPad = pads?.right ?? 0;
+  const leftPad = padding?.x?.start ?? 0;
+  const rightPad = padding?.x?.end ?? 0;
 
   const width =
     Object.values(widths).reduce((a, c) => a + c, 0) + leftPad + rightPad;
@@ -37,5 +39,9 @@ export function useParentHook({ reportWidth, pads }: UseParentHookParams) {
     setWidths((l) => ({ ...l, [key]: w }));
   };
 
-  return { width, makeReportWidth, xs };
+  const getX = (key: number) => {
+    return xs[key] ?? 0;
+  };
+
+  return { width, makeReportWidth, getX };
 }

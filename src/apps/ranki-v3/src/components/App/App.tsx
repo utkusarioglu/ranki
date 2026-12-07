@@ -16,6 +16,7 @@ async function buildState() {
 
 function useOnReady() {
   const [state, setState] = useState<RankiState | null | undefined>(undefined);
+
   useEffect(() => {
     onReady(() => {
       try {

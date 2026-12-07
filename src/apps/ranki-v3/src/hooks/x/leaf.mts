@@ -5,10 +5,7 @@ export interface UseLeafLayoutSizeParams {
   reportRect: (r: DOMRect) => void;
 }
 
-export function useLeafLayoutSize({
-  report,
-  reportRect,
-}: UseLeafLayoutSizeParams) {
+export function useLeafX({ report, reportRect }: UseLeafLayoutSizeParams) {
   const [rect, setRect] = useState<DOMRect>();
   const ref = useRef<HTMLSpanElement>(null);
 
