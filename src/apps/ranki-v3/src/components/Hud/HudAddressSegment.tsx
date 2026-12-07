@@ -1,36 +1,28 @@
-import { useEffect, useState, type FC } from "react";
+import { type FC } from "react";
 import type { HudAddressSegment as T } from "./Hud.types.mts";
 import { motion } from "motion/react-sync";
 import { Text } from "../Text/Text";
 import { HudBg } from "./HudBg";
+import {
+  useParentHook,
+  type UseParentHookRequiredProps,
+} from "./parent-hook.mts";
 
-interface HudAddressSegmentProps {
+interface HudAddressSegmentProps extends UseParentHookRequiredProps {
   state: T;
-  reportWidth: (w: number) => void;
 }
 
 export const HudAddressSegment: FC<HudAddressSegmentProps> = ({
   state,
   reportWidth,
 }) => {
-  const [widths, setWidths] = useState<Record<string, number>>({});
-
-  const leftPad = state.type === "segment" ? 10 : 2;
-  const rightPad = state.type === "segment" ? 10 : 2;
-  const width =
-    Object.values(widths).reduce((a, c) => a + c, 0) + leftPad + rightPad;
-
-  const xs = Object.values(widths).reduce(
-    (a, c) => {
-      return [...a, a.at(-1)! + c];
+  const { width, makeReportWidth, xs } = useParentHook({
+    reportWidth,
+    pads: {
+      left: state.type === "segment" ? 10 : 2,
+      right: state.type === "segment" ? 10 : 2,
     },
-    [leftPad],
-  );
-
-  useEffect(() => {
-    reportWidth(width);
-    return () => reportWidth(0);
-  }, [width]);
+  });
 
   return (
     <>
@@ -101,10 +93,7 @@ export const HudAddressSegment: FC<HudAddressSegmentProps> = ({
               },
             }}
           >
-            <Text
-              state={{ text }}
-              reportWidth={(w) => setWidths((l) => ({ ...l, [i]: w }))}
-            />
+            <Text state={{ text }} reportWidth={makeReportWidth(i)} />
           </motion.div>
         ))}
       </motion.div>

@@ -52,7 +52,16 @@ export const Hud: FC<HudProps> = ({ state }) => {
         justifyContent: "center",
       }}
     >
-      <motion.div animate={{ width }}>
+      <motion.div
+        animate={{
+          width,
+          transition: {
+            //   duration: 0.4,
+            type: "tween",
+            ease: "easeInOut",
+          },
+        }}
+      >
         <HudContent state={state} reportWidth={(w) => setWidth(w)} />
       </motion.div>
     </motion.div>

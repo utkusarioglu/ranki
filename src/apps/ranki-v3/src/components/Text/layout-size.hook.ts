@@ -22,34 +22,3 @@ export function useLeafLayoutSize({
   }, []);
   return { ref, rect };
 }
-
-type Key = string | number;
-
-type Size = { width: number; height: number };
-
-export function useParentLayoutSize() {
-  const direction = "row";
-  const [total, setTotal] = useState<Record<Key, DOMRect>>({});
-  const size: Size = { width: 0, height: 0 };
-
-  const buildUseLayoutSize = (key: Key) => {
-    return () =>
-      useLeafLayoutSize({
-        report: true,
-        reportRect: (r) => {
-          setTotal((t) => ({ ...t, [key]: r }));
-        },
-      });
-  };
-
-  switch (direction) {
-    case "row":
-      size.width = Object.values(total).reduce((a, c) => a + c.width, 0);
-      size.height = Object.values(total).reduce(
-        (a, c) => Math.max(a, c.height),
-        0,
-      );
-  }
-
-  return { buildUseLayoutSize, size };
-}

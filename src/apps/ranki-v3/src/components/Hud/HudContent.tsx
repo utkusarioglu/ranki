@@ -1,31 +1,25 @@
-import { useEffect, useState, type FC } from "react";
+import { type FC } from "react";
 import type { RankiHudState } from "./Hud.types.mts";
 import { HudAddress } from "./HudAddress";
 import { motion } from "motion/react";
 import { HudBg } from "./HudBg";
+import {
+  useParentHook,
+  type UseParentHookRequiredProps,
+} from "./parent-hook.mts";
 
-interface HudContentProps {
+interface HudContentProps extends UseParentHookRequiredProps {
   state: RankiHudState;
-  reportWidth: (w: number) => void;
 }
 
 export const HudContent: FC<HudContentProps> = ({ state, reportWidth }) => {
-  const [widths, setWidths] = useState<Record<string, number>>({});
-  const leftPad = 10;
-  const rightPad = 10;
-  const width =
-    Object.values(widths).reduce((a, c) => a + c, 0) + leftPad + rightPad;
-  const xs = Object.values(widths).reduce(
-    (a, c) => {
-      return [...a, a.at(-1)! + c];
+  const { width, makeReportWidth, xs } = useParentHook({
+    reportWidth,
+    pads: {
+      left: 10,
+      right: 10,
     },
-    [leftPad],
-  );
-
-  useEffect(() => {
-    reportWidth(width);
-    return () => reportWidth(0);
-  }, [width]);
+  });
 
   return (
     <>
@@ -72,10 +66,7 @@ export const HudContent: FC<HudContentProps> = ({ state, reportWidth }) => {
             },
           }}
         >
-          <Component
-            state={state}
-            reportWidth={(w) => setWidths((l) => ({ ...l, [i]: w }))}
-          />
+          <Component state={state} reportWidth={makeReportWidth(i)} />
         </motion.div>
       ))}
     </>

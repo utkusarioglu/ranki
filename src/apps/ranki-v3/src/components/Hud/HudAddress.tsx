@@ -1,32 +1,25 @@
-import { useEffect, useState, type FC } from "react";
+import { type FC } from "react";
 import type { HudAddressProps } from "./Hud.types.mts";
 import { HudAddressSegment } from "./HudAddressSegment";
 import { AnimatePresence, motion } from "motion/react-sync";
 import { HudBg } from "./HudBg";
+import {
+  useParentHook,
+  type UseParentHookRequiredProps,
+} from "./parent-hook.mts";
 
-interface HudAddressPropsA {
+interface HudAddressPropsA extends UseParentHookRequiredProps {
   state: HudAddressProps;
-  reportWidth: (w: number) => void;
 }
 
 export const HudAddress: FC<HudAddressPropsA> = ({ state, reportWidth }) => {
-  const [widths, setWidths] = useState<Record<string, number>>({});
-
-  const leftPad = 10;
-  const rightPad = 10;
-  const width =
-    Object.values(widths).reduce((a, c) => a + c, 0) + leftPad + rightPad;
-  const xs = Object.values(widths).reduce(
-    (a, c) => {
-      return [...a, a.at(-1)! + c];
+  const { width, makeReportWidth, xs } = useParentHook({
+    reportWidth,
+    pads: {
+      left: 10,
+      right: 10,
     },
-    [leftPad],
-  );
-
-  useEffect(() => {
-    reportWidth(width);
-    return () => reportWidth(0);
-  }, [width]);
+  });
 
   return (
     <>
@@ -57,10 +50,7 @@ export const HudAddress: FC<HudAddressPropsA> = ({ state, reportWidth }) => {
               },
             }}
           >
-            <HudAddressSegment
-              state={s}
-              reportWidth={(w) => setWidths((l) => ({ ...l, [i]: w }))}
-            />
+            <HudAddressSegment state={s} reportWidth={makeReportWidth(i)} />
           </motion.div>
         ))}
       </AnimatePresence>
