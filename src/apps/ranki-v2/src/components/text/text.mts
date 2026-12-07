@@ -58,44 +58,40 @@ export class R2Text extends R2C {
       }
     },
     transducer: (c, p) => (c.text === p.text ? "retain" : "add"),
-    // transducer: (c, p) =>
-    //   c.text === p.text
-    //     ? [{ source: "prev", action: "keep" }]
-    //     : [{ source: "curr", action: "add" }],
     source: (s) => [s.props],
     type: "last",
   })
   private readonly subtree!: ReconciliationController<R2Text, R2TextProps>;
 
   override render() {
+    console.log("r", this.props);
     const base = this.subtree.curr.list;
     return html`${repeat(
-      Array.from({ length: base.length }, (_, i) => i),
-      (i) => i,
-      (i) => {
-        // const list = base.map((v) => v.props);
-        // const leave = base[i].leave;
-        // const id = base[i].id;
-        const props = base[i].props;
+      base,
+      (e) => e.props.text,
+      ({ props, id }) => {
         return html`<r2-text-span
           .props=${props}
-          @r2-reconciler=${this.subtree.child(base[i].id)}
+          @r2-reconciler=${this.subtree.child(id)}
           @r2-geometry=${this.geo.child()}
         ></r2-text-span>`;
       },
     )}`;
   }
 
-  // override renderOld() {
+  // override render() {
+  //   const base = this.subtree.curr.list;
   //   return html`${repeat(
-  //     this.subtree.curr.list,
-  //     (v) => v.id,
-  //     (p) =>
-  //       html`<r2-text-span
-  //         .props=${p.props}
-  //         @r2-reconciler=${this.subtree.child(p.id)}
+  //     Array.from({ length: base.length }, (_, i) => i),
+  //     (i) => i,
+  //     (i) => {
+  //       const props = base[i].props;
+  //       return html`<r2-text-span
+  //         .props=${props}
+  //         @r2-reconciler=${this.subtree.child(base[i].id)}
   //         @r2-geometry=${this.geo.child()}
-  //       ></r2-text-span>`,
+  //       ></r2-text-span>`;
+  //     },
   //   )}`;
   // }
 }

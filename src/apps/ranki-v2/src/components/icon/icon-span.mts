@@ -23,7 +23,7 @@ export class R2IconSpan extends R2C {
     collection: getAnimationCollection,
     on: (s, type) => {
       if (type === "lifecycle.leave/end") {
-        reconciler.emit(s, "leave");
+        reconciler.emit(s, { type: "leave" });
       }
     },
     role: "icon-span",

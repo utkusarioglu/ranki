@@ -25,7 +25,7 @@ export class R2TextSpan extends R2C {
     collection: getAnimationCollection,
     on: (s, type) => {
       if (type === "lifecycle.leave/end") {
-        reconciler.emit(s, "leave");
+        reconciler.emit(s, { type: "leave" });
       }
     },
     role: "text-span",

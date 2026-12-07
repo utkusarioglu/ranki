@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ranki-v3</title>
+  </head>
+  <body>
+    <div id="qa">
+      <link class="r2-config-file user" href="/_ranki2_user_config.yml" rel="preload" as="fetch" crossorigin="anonymous">
+      <script class="r2-config card" type="text/yaml"></script>
+
+      <script class="r2-data face" type="text/plain">Q</script>
+      <!-- <script class="r2-data deck" type="text/plain">Zero::One::Two::Three::Four::Five::Six::Seven::Eight::Nine</script> -->
+      <!-- <script class="r2-data deck" type="text/plain">a::b::c</script> -->
+      <script class="r2-data deck" type="text/plain">extremeeeeeeely</script>
+      <script class="r2-data tags" type="text/plain">+r::dev::methods +r::dev::persist cat elephant</script>
+      <!-- <script class="r2-data tags" type="text/plain">+r::dev::methods +r::dev::persist cat</script> -->
+      <script class="r2-data type" type="text/plain">+r:AB:BA</script>
+      <script class="r2-data flag" type="text/plain">flag0</script>
+      <script class="r2-data card" type="text/plain">AB</script>
+
+      <script class="r2-input A" type="text/dqm">
+       a
+       
+        <kbd>SHIFT</kbd> + <kbd>A</kbd>
+        
+        [code, "yml", font.size="34px"
+        hello:
+          world: true
+        ]
+
+        [frame.v2.debug.dom_info|f]
+      
+       fd
+      </script>
+      <script class="r2-input B" type="text/dqm">[frame.v2.debug.dom_info|hi]</script>
+      <script type="module" src="/src/main.tsx"></script>
+    </div>
+  </body>
+</html>

@@ -38,7 +38,7 @@ export class R2Chip extends R2C {
     },
     on: (s, action) => {
       if (action === "lifecycle.leave/end") {
-        reconciler.emit(s, "leave");
+        reconciler.emit(s, { type: "leave" });
       }
     },
     role: "chip",

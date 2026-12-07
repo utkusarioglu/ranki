@@ -1,0 +1,29 @@
+{
+  "extends": "@ranki/config-typescript/tsconfig.app.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["vite/client"],
+    "module": "ESNext",
+
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": false,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "emitDeclarationOnly": true,
+    "declaration": true,
+    "declarationDir": "types",
+    "paths": {
+      "_error/*": ["./src/error/*"],
+      "_config/*": ["./src/config/*"],
+      "_/*": ["./src/*"],
+      "@dqm/package-utils": ["../../packages/dqm-utils"],
+      "@dqm/package-dqm-v2": ["../../packages/dqm-v2"]
+    }
+  },
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ]
+}

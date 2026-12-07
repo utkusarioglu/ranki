@@ -2,8 +2,23 @@ import type { LitElement } from "lit";
 
 export type OnEmitCallback = (e: OnEmitCallbackParams) => void;
 
-export interface R2ReconcilerEmit {
+export type R2ReconcilerEmit =
+  | R2ReconcilerEmitLeave
+  | R2ReconcilerEmitConnected
+  | R2ReconcilerEmitDisconnected;
+
+// export type R2ReconcilerEmitTypes = R2ReconcilerEmit["type"];
+
+export interface R2ReconcilerEmitLeave {
   type: "leave";
+}
+
+export interface R2ReconcilerEmitConnected {
+  type: "connected";
+}
+
+export interface R2ReconcilerEmitDisconnected {
+  type: "disconnected";
 }
 
 // export type ReconcileSingle<G> = (curr: G, prev: G) => ReconciliationAction;
@@ -30,13 +45,10 @@ interface ReconciliationActionCurr {
   advance?: boolean;
   action: "add" | "update" | "skip";
 }
-//   {
-//   type: "curr"
-//   prev: "keep" | "remove";
-// }
+
 export type ReconciliationAction = "add" | "remove" | "retain" | "update";
 
 interface OnEmitCallbackParams {
   detail: R2ReconcilerEmit;
-  target: LitElement | null;
+  target: LitElement;
 }

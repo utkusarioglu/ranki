@@ -1,0 +1,31 @@
+:host {
+  display: block;
+  all: initial;
+  position: fixed;
+  overflow: hidden;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: black;
+  color: white;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:host .has-scroll::-webkit-scrollbar {
+  appearance: none;
+  height: 3px;
+}
+
+:host .has-scroll::-webkit-scrollbar-track {
+  color: #ccc;
+}
+
+:host .has-scroll::-webkit-scrollbar-thumb {
+  color: #ff00ff;
+}

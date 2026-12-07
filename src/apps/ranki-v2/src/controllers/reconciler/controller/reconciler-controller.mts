@@ -11,7 +11,10 @@ import type {
 } from "./reconciler-controller.types.mjs";
 
 import { ReconciliationEvents } from "../events/reconciliation-events.mjs";
-import { type TransducerCallback } from "../events/reconciliation-events.types.mjs";
+import {
+  type R2ReconcilerEmit,
+  type TransducerCallback,
+} from "../events/reconciliation-events.types.mjs";
 import {
   type ReconcilableSubtree,
   type ReconciliationContainer,
@@ -28,11 +31,11 @@ export class ReconciliationController<
   public prev: ReconcilableSubtree<S> | undefined;
   private readonly events: ReconciliationEvents<Instance>;
   private getSource!: GetSourceCallback<Instance, S>;
+  private items: LitElement[] = [];
 
   private host: Instance;
   private transducer!: TransducerCallback<S>;
   private readonly leaving = new Set<number>();
-  // private leaving: number[] = [];
   private on: ReconcilerEventsCb<Instance> | undefined;
 
   private reconcilerName!: ReconcilerTypes;
@@ -48,29 +51,39 @@ export class ReconciliationController<
     this.events = new ReconciliationEvents(this.host);
   }
 
-  public static emit(host: LitElement, type: "leave") {
-    ReconciliationEvents.emit(host, type);
+  public static emit(host: LitElement, details: R2ReconcilerEmit) {
+    ReconciliationEvents.emit(host, details);
   }
 
   child(id: number) {
-    return this.events.onEmit(({ detail }) => {
-      console.log("emit", id, this.host.tagName, detail);
+    return this.events.onEmit(({ detail, target }) => {
       // eslint-disable-next-line sonarjs/no-small-switch
       switch (detail.type) {
         case "leave":
           this.leave(this.curr, id);
           break;
+        case "connected":
+          this.items.push(target);
+          break;
         default:
           assertNever({
-            details: { type: detail.type },
+            details: { detail, target },
             why: "Unrecognized Reconciler emit type",
           });
       }
     });
   }
 
-  emit(type: "leave") {
-    ReconciliationEvents.emit(this.host, type);
+  emit(details: R2ReconcilerEmit) {
+    ReconciliationEvents.emit(this.host, details);
+  }
+
+  hostConnected(): void {
+    this.events.emit({ type: "connected" });
+  }
+
+  hostDisconnected(): void {
+    this.events.emit({ type: "disconnected" });
   }
 
   hostUpdate(): void {
@@ -136,7 +149,6 @@ export class ReconciliationController<
   }
 
   private setCurr(value: ReconcilableSubtree<S>) {
-    console.log("set curr", this.host.tagName, value);
     this.curr = value;
     this.host.requestUpdate();
   }

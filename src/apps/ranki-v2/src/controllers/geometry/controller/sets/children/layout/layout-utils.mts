@@ -22,15 +22,15 @@ export class LayoutUtils {
       const last = dims.at(-1);
       if (!last) return this.EMPTY_SIZING;
 
-      const lastLeft = gaps.main?.start || 0;
-      const lastTop = gaps.cross?.start || 0;
-      const lastWidth = last.style?.width || 0;
-      const lastHeight = last.style?.height || 0;
+      const lastLeft = gaps.main?.start ?? 0;
+      const lastTop = gaps.cross?.start ?? 0;
+      const lastWidth = last.style?.width ?? 0;
+      const lastHeight = last.style?.height ?? 0;
 
       const containerWidth =
-        lastWidth + (gaps.main?.start || 0) + (gaps.main?.end || 0);
+        lastWidth + (gaps.main?.start ?? 0) + (gaps.main?.end ?? 0);
       const containerHeight =
-        lastHeight + (gaps.cross?.start || 0) + (gaps.cross?.end || 0);
+        lastHeight + (gaps.cross?.start ?? 0) + (gaps.cross?.end ?? 0);
 
       const set = Array.from({ length: dims.length }, (_, i) => ({
         interaction: dims[i].interaction,
