@@ -6,15 +6,16 @@ import { HudBg } from "./HudBg";
 import { useMidX, type UseXRequiredProps } from "_hooks/x/mid.mts";
 
 interface HudContentProps extends UseXRequiredProps {
-  state: RankiHudState;
+  // state: RankiHudState;
 }
 
-export const HudContent: FC<HudContentProps> = ({ state, reportWidth }) => {
+export const HudContent: FC<HudContentProps> = ({ reportWidth }) => {
   const { width, makeReportWidth, getX } = useMidX({
     reportWidth,
     padding: {
       x: {
         start: 10,
+        gap: 15,
         end: 10,
       },
     },
@@ -26,21 +27,18 @@ export const HudContent: FC<HudContentProps> = ({ state, reportWidth }) => {
       {[
         {
           Component: HudAddress,
-          state: state.subtree.address,
+        },
+        {
+          Component: HudAddress,
         },
         // {
         //   Component: HudAddress,
-        //   state: state.subtree.address,
         // },
         // {
         //   Component: HudAddress,
         //   state: state.subtree.address,
         // },
-        // {
-        //   Component: HudAddress,
-        //   state: state.subtree.address,
-        // },
-      ].map(({ Component, state }, i) => (
+      ].map(({ Component }, i) => (
         <motion.div
           key={i}
           style={{ position: "absolute", zIndex: 100 - i, top: 5 }}
@@ -66,7 +64,7 @@ export const HudContent: FC<HudContentProps> = ({ state, reportWidth }) => {
             },
           }}
         >
-          <Component state={state} reportWidth={makeReportWidth(i)} />
+          <Component reportWidth={makeReportWidth(i)} />
         </motion.div>
       ))}
     </>

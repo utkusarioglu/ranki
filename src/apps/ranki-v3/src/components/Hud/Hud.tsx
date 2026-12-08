@@ -1,12 +1,9 @@
 import { type FC } from "react";
-import type { RankiHudState } from "./Hud.types.mts";
 import { motion, type Variants } from "motion/react";
 import { HudContent } from "./HudContent";
 import { useRootX } from "_hooks/x/root.mjs";
 
-interface HudProps {
-  state: RankiHudState;
-}
+interface HudProps {}
 
 const variants: Variants = {
   hidden: {
@@ -27,7 +24,7 @@ const variants: Variants = {
   },
 };
 
-export const Hud: FC<HudProps> = ({ state }) => {
+export const Hud: FC<HudProps> = () => {
   const { width, makeReportWidth } = useRootX();
 
   return (
@@ -59,7 +56,7 @@ export const Hud: FC<HudProps> = ({ state }) => {
           },
         }}
       >
-        <HudContent state={state} reportWidth={makeReportWidth} />
+        <HudContent reportWidth={makeReportWidth} />
       </motion.div>
     </motion.div>
   );

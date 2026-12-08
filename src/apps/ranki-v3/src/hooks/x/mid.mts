@@ -7,26 +7,32 @@ export interface UseXRequiredProps {
 export interface UseMidXHookParams extends UseXRequiredProps {
   padding?: {
     x?: {
-      start: number;
-      end: number;
+      start?: number;
+      gap?: number;
+      end?: number;
     };
   };
 }
 
 export function useMidX({ reportWidth, padding }: UseMidXHookParams) {
   const [widths, setWidths] = useState<Record<string, number>>({});
-  const leftPad = padding?.x?.start ?? 0;
-  const rightPad = padding?.x?.end ?? 0;
+  const padStart = padding?.x?.start ?? 0;
+  const padEnd = padding?.x?.gap ?? 0;
+  const padMid = padding?.x?.end ?? 0;
 
-  const width =
-    Object.values(widths).reduce((a, c) => a + c, 0) + leftPad + rightPad;
+  const vals = Object.values(widths);
+  const len = vals.length;
+  const padMidTotal = len > 0 ? (len - 1) * padEnd : 0;
+  const pads = padStart + padMid + padMidTotal;
+  const width = vals.reduce((a, c) => a + c, 0) + pads;
 
   const xs = Object.values(widths)
     .reduce(
-      (a, c) => {
-        return [...a, a.at(-1)! + c];
+      (a, c, i) => {
+        const gap = len - i > 1 ? padEnd : 0;
+        return [...a, a.at(-1)! + c + gap];
       },
-      [leftPad],
+      [padStart],
     )
     .slice(0, -1);
 

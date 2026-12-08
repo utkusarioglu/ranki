@@ -1,11 +1,11 @@
-import type { RankiChallengeState } from "_config/config.types.mjs";
+import { useAppStore } from "_/store/app/app.store.mjs";
 import type { FC } from "react";
 
-interface ChallengeProps {
-  state: RankiChallengeState;
-}
+interface ChallengeProps {}
 
-export const Challenge: FC<ChallengeProps> = ({ state }) => {
+export const Challenge: FC<ChallengeProps> = () => {
+  const state = useAppStore((s) => s.all?.challenge || "undefined");
+
   return (
     <div
       className="has-scroll-y"
