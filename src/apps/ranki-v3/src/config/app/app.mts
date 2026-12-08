@@ -1,4 +1,4 @@
-import type { RankiHudStateAnimation } from "_components/Hud/Hud.types.mjs";
+import type { RankiHudStateAnimation } from "_/react/Hud/Hud.types.mjs";
 import type { ProcessedCue, ProcessedCueMap } from "_config/config.types.mjs";
 import type {
   BuildRankiBaseConfigReturn,

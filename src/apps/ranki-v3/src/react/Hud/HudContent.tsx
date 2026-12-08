@@ -1,7 +1,6 @@
 import { type FC } from "react";
-import type { RankiHudState } from "./Hud.types.mts";
 import { HudAddress } from "./address/HudAddress";
-import { motion, stagger } from "motion/react";
+import { motion } from "motion/react";
 import { HudBg } from "./HudBg";
 import { useMidX, type UseXRequiredProps } from "_hooks/x/mid.mts";
 
@@ -45,21 +44,16 @@ export const HudContent: FC<HudContentProps> = ({ reportWidth }) => {
           variants={{
             hidden: {
               x: getX(i - 1),
-              // y: 10,
               transition: {
-                //   duration: 0.4,
                 type: "tween",
                 ease: "easeInOut",
               },
             },
             visible: {
               x: getX(i),
-              // y: 10,
               transition: {
-                //   duration: 0.4,
                 type: "tween",
                 ease: "easeInOut",
-                // delayChildren: stagger(0.1),
               },
             },
           }}

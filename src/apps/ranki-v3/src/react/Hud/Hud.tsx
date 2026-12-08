@@ -25,7 +25,7 @@ const variants: Variants = {
 };
 
 export const Hud: FC<HudProps> = () => {
-  const { width, makeReportWidth } = useRootX();
+  const { width, reportWidth } = useRootX();
 
   return (
     <motion.div
@@ -47,16 +47,17 @@ export const Hud: FC<HudProps> = () => {
       }}
     >
       <motion.div
-        animate={{
-          width,
-          transition: {
-            //   duration: 0.4,
-            type: "tween",
-            ease: "easeInOut",
+        variants={{
+          visible: {
+            width,
+            transition: {
+              type: "tween",
+              ease: "easeInOut",
+            },
           },
         }}
       >
-        <HudContent reportWidth={makeReportWidth} />
+        <HudContent reportWidth={reportWidth} />
       </motion.div>
     </motion.div>
   );

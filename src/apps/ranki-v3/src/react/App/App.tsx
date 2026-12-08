@@ -1,6 +1,5 @@
 import { Hud } from "../Hud/Hud";
 import { Challenge } from "../Challenge/Challenge";
-import { AnimatePresence } from "motion/react";
 import { useOnReady } from "_hooks/ready/ready.mjs";
 
 function App() {
@@ -8,10 +7,10 @@ function App() {
   if (!all) return null;
 
   return (
-    <AnimatePresence>
+    <>
       <Challenge />
       <Hud />
-    </AnimatePresence>
+    </>
   );
 }
 

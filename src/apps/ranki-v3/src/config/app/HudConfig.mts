@@ -3,7 +3,7 @@ import type {
   HudTagListItem,
   RankiHudState,
   RankiHudStateAnimation,
-} from "_components/Hud/Hud.types.mjs";
+} from "_/react/Hud/Hud.types.mjs";
 import type {
   BuildRankiBaseConfigReturn,
   ProcessedCueMap,

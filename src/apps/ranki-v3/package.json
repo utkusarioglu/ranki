@@ -16,11 +16,16 @@
     "motion": "^15.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "yaml": "^2.8.2"
+    "yaml": "^2.8.2",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@babel/core": "^7.28.5",
+    "@babel/plugin-proposal-decorators": "^7.28.0",
+    "@babel/preset-typescript": "^7.28.5",
     "@eslint/js": "^10.0.1",
     "@ranki/config-typescript": "workspace:^",
+    "@rollup/plugin-babel": "^6.1.0",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

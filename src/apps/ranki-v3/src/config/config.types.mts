@@ -9,7 +9,7 @@ import type {
   HudVisibility,
   RankiHudState,
   RankiHudStateAnimation,
-} from "_components/Hud/Hud.types.mjs";
+} from "_/react/Hud/Hud.types.mjs";
 import type { GeometryAnimationPresetDict } from "_controllers/geometry/controller/animator/types/library.types.mjs";
 import type {
   DqmConfigPackPartial,

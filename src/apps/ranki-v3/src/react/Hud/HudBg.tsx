@@ -16,7 +16,6 @@ export const HudBg: FC<HudBgProps> = ({ width, background, height }) => {
         height,
         borderRadius: 5,
       }}
-      // initial={{ width: 0 }}
       variants={{
         visible: {
           width,
