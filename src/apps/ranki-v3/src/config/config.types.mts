@@ -9,7 +9,7 @@ import type {
   HudVisibility,
   RankiHudState,
   RankiHudStateAnimation,
-} from "_components/hud/hud.types.mjs";
+} from "_components/Hud/Hud.types.mjs";
 import type { GeometryAnimationPresetDict } from "_controllers/geometry/controller/animator/types/library.types.mjs";
 import type {
   DqmConfigPackPartial,
@@ -17,7 +17,7 @@ import type {
   IDqmRendererClientPreferences,
 } from "@dqm/package-dqm-v2";
 
-import type { DeepPartialSerializable } from "../types/util.types.mjs";
+import type { DeepPartialSerializable } from "_types/util.types.mjs";
 
 export type AnkiFlagColorIndices = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 

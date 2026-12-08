@@ -23,6 +23,9 @@
     "noFallthroughCasesInSwitch": true,
     "paths": {
       "_error/*": ["./src/error/*"],
+      "_components/*": ["./src/components/*"],
+      "_collect/*": ["./src/collect/*"],
+      "_types/*": ["./src/types/*"],
       "_hooks/*": ["./src/hooks/*"],
       "_config/*": ["./src/config/*"],
       "_/*": ["./src/*"],

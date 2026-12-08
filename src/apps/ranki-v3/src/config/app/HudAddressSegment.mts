@@ -1,5 +1,5 @@
 import type { AnkiDeck, AnkiDeckParts } from "_collect/collect.types.mjs";
-import type { HudAddressSegment } from "_components/hud/hud.types.mjs";
+import type { HudAddressSegment } from "_components/Hud/Hud.types.mjs";
 import type {
   RankiAddressTokens,
   RankiBaseAddressMutationMode,
